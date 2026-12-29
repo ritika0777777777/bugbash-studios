@@ -1,0 +1,198 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --bg-obsidian: #090909;
+  --bg-graphite: #191919;
+  --bg-elevated: #121212;
+  --accent-champagne: #d6b46a;
+  --accent-muted-gold: #a88a4a;
+  --accent-platinum: #d8d8d8;
+  --text-ivory: #f5f0e6;
+  --text-soft-grey: #a6a6a6;
+  --border-subtle-gold: rgba(214, 180, 106, 0.22);
+  --border-bright-gold: rgba(214, 180, 106, 0.52);
+}
+
+@layer base {
+  html {
+    background-color: var(--bg-obsidian);
+    color: var(--text-ivory);
+    font-family: 'Inter', system-ui, -apple-system, sans-serif;
+    scroll-behavior: smooth;
+  }
+
+  body {
+    background-color: var(--bg-obsidian);
+    color: var(--text-ivory);
+    overflow-x: hidden;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  h1,
+  h2,
+  h3,
+  .font-display {
+    font-family: 'Space Grotesk', sans-serif;
+    letter-spacing: -0.025em;
+  }
+}
+
+/* Custom architectural scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #090909;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #242424;
+  border: 1px solid rgba(214, 180, 106, 0.22);
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #333333;
+  border-color: rgba(214, 180, 106, 0.45);
+}
+
+/* Luxury surface primitives */
+.luxury-panel {
+  background: linear-gradient(180deg, rgba(25, 25, 25, 0.88) 0%, rgba(14, 14, 14, 0.96) 100%);
+  border: 1px solid var(--border-subtle-gold);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+}
+
+.luxury-glass {
+  background: rgba(15, 15, 15, 0.68);
+  border: 1px solid var(--border-subtle-gold);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+}
+
+/* Animated champagne-gold hairline border shimmer on hover */
+.gold-border-card {
+  position: relative;
+  background: linear-gradient(180deg, rgba(25, 25, 25, 0.94) 0%, rgba(13, 13, 13, 0.98) 100%);
+  border: 1px solid rgba(214, 180, 106, 0.22);
+  transition: border-color 0.45s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.45s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.gold-border-card::before {
+  content: '';
+  position: absolute;
+  inset: -1px;
+  border-radius: inherit;
+  padding: 1px;
+  background: linear-gradient(
+    130deg,
+    rgba(214, 180, 106, 0.55) 0%,
+    rgba(214, 180, 106, 0.08) 38%,
+    rgba(216, 216, 216, 0.2) 68%,
+    rgba(214, 180, 106, 0.48) 100%
+  );
+  -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  opacity: 0;
+  transition: opacity 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+  pointer-events: none;
+}
+
+.gold-border-card:hover {
+  border-color: rgba(214, 180, 106, 0.42);
+  box-shadow: 0 22px 55px -22px rgba(0, 0, 0, 0.9), 0 0 32px -16px rgba(214, 180, 106, 0.2);
+}
+
+.gold-border-card:hover::before {
+  opacity: 1;
+}
+
+/* Primary champagne gold button */
+.btn-champagne {
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(135deg, #d6b46a 0%, #e4c784 50%, #b8964e 100%);
+  color: #090909;
+  font-family: 'Manrope', sans-serif;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+    filter 0.35s ease;
+}
+
+.btn-champagne::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -120%;
+  width: 75%;
+  height: 100%;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(255, 255, 255, 0.35),
+    transparent
+  );
+  transform: skewX(-22deg);
+  transition: left 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.btn-champagne:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 12px 30px -10px rgba(214, 180, 106, 0.45);
+  filter: brightness(1.04);
+}
+
+.btn-champagne:hover::after {
+  left: 140%;
+}
+
+/* Secondary obsidian button with subtle gold border */
+.btn-obsidian-gold {
+  position: relative;
+  background: rgba(25, 25, 25, 0.72);
+  color: #f5f0e6;
+  border: 1px solid rgba(214, 180, 106, 0.35);
+  font-family: 'Manrope', sans-serif;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  backdrop-filter: blur(10px);
+  transition: border-color 0.35s ease, background-color 0.35s ease, color 0.35s ease,
+    transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.btn-obsidian-gold:hover {
+  border-color: #d6b46a;
+  background: rgba(214, 180, 106, 0.1);
+  color: #f5f0e6;
+  transform: translateY(-1px);
+}
+
+/* Subtle architectural grid texture */
+.architectural-grid {
+  background-image: linear-gradient(to right, rgba(214, 180, 106, 0.045) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(214, 180, 106, 0.045) 1px, transparent 1px);
+  background-size: 72px 72px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
